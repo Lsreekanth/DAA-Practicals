@@ -1,0 +1,40 @@
+# Travelling Salesman Problem using Brute Force
+
+from itertools import permutations
+
+def tsp(graph, start):
+    n = len(graph)
+    vertices = [i for i in range(n) if i != start]
+
+    min_cost = float('inf')
+    best_path = []
+
+    for path in permutations(vertices):
+        cost = 0
+        current = start
+
+        for vertex in path:
+            cost += graph[current][vertex]
+            current = vertex
+
+        cost += graph[current][start]
+
+        if cost < min_cost:
+            min_cost = cost
+            best_path = [start] + list(path) + [start]
+
+    return best_path, min_cost
+
+
+# Cost matrix
+graph = [
+    [0, 10, 15, 20],
+    [10, 0, 35, 25],
+    [15, 35, 0, 30],
+    [20, 25, 30, 0]
+]
+
+path, cost = tsp(graph, 0)
+
+print("Best Path:", path)
+print("Minimum Cost:", cost)
